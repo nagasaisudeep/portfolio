@@ -4,6 +4,11 @@
       "source": "/motiongraphics",
       "destination": "/motiongraphics/",
       "permanent": true
+    },
+    {
+      "source": "/davidhenick",
+      "destination": "/davidhenick/",
+      "permanent": true
     }
   ],
   "rewrites": [
