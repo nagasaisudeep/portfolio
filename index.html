@@ -2604,7 +2604,7 @@ body.nav-open .nav-burger span:nth-child(3){transform:translateY(-5.5px) rotate(
     document.getElementById('rvFullClose').onclick=function(){full.close()};
     full.addEventListener('click',function(e){if(e.target===full)full.close()});
     addEventListener('resize',layout);
-    function load(){if(!API)return;fetch(API).then(function(r){return r.json()}).then(function(j){deck.querySelectorAll('.rv-user,.rv-clone').forEach(function(c){c.remove()});addCards((j.reviews||[]).slice().reverse())}).catch(function(){})}
+    function load(){if(!API)return;fetch(API).then(function(r){return r.json()}).then(function(j){var list=(j.reviews||[]).slice().reverse();if(!list.length)return;var t=deck.querySelector('.rv-track');deck.querySelectorAll('.tcard').forEach(function(c){c.remove()});if(t)t.remove();deck.classList.remove('rv-flow');addCards(list)}).catch(function(){})}
     load();
     var thanks=document.getElementById('rvThanks'),prev=document.getElementById('rvPrev');
     function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
