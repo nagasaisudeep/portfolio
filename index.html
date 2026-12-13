@@ -2493,6 +2493,168 @@ body.nav-open .nav-burger span:nth-child(3){transform:translateY(-5.5px) rotate(
       </div>
     </article>
   </div>
+
+  <div class="rv-cta"><button type="button" class="rv-btn" id="rvOpen">&#9733; Write a review</button></div>
+  <dialog class="rv-dlg rv-full" id="rvFull" aria-label="Full review"><div id="rvFullBody"></div><div class="rv-actions"><button type="button" class="rv-cancel" id="rvFullClose">Close</button></div></dialog>
+  <dialog class="rv-dlg" id="rvDlg" aria-label="Write a review">
+    <div class="rv-thanks" id="rvThanks" hidden><h3>Thank you for your review!</h3><div class="rv-prev" id="rvPrev"></div></div>
+    <form id="rvForm" method="dialog">
+      <h3>Share your experience</h3>
+      <p class="rv-sub">Worked with me? I'd love to hear how it went.</p>
+      <div class="rv-stars" role="radiogroup" aria-label="Rating">
+        <button type="button" data-v="1" aria-label="1 star">&#9733;</button><button type="button" data-v="2" aria-label="2 stars">&#9733;</button><button type="button" data-v="3" aria-label="3 stars">&#9733;</button><button type="button" data-v="4" aria-label="4 stars">&#9733;</button><button type="button" data-v="5" aria-label="5 stars">&#9733;</button>
+      </div>
+      <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <label>Your name<input name="name" required maxlength="80"></label>
+      <div class="rv-row"><label>Role<input name="role" maxlength="80"></label><label>Company<input name="company" maxlength="80"></label></div>
+      <label>Your review<textarea name="review" required rows="5" maxlength="1200"></textarea></label>
+      <div class="rv-actions"><button type="button" class="rv-cancel" id="rvCancel">Cancel</button><button type="submit" class="rv-submit">Send review</button></div>
+      <p class="rv-note" id="rvNote" aria-live="polite"></p>
+    </form>
+  </dialog>
+  <style>
+    .rv-cta{display:flex;justify-content:center;margin-top:48px;position:relative;z-index:2}
+    .rv-btn{font:inherit;font-weight:600;font-size:16px;padding:14px 28px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#f2f0ea;cursor:pointer;transition:background .2s,transform .2s,border-color .2s}
+    .rv-btn:hover{background:rgba(255,255,255,.12);border-color:#e8a93a;transform:translateY(-2px)}
+    .rv-btn:focus-visible,.rv-dlg button:focus-visible,.rv-dlg input:focus-visible,.rv-dlg textarea:focus-visible{outline:2px solid #e8a93a;outline-offset:2px}
+    .rv-dlg{position:fixed;inset:0;margin:auto;height:fit-content;max-height:90vh;overflow:auto;z-index:2147483000;border:1px solid rgba(255,255,255,.12);border-radius:20px;background:#1a1a1a;color:#f2f0ea;padding:32px;width:min(520px,92vw);font-family:inherit}
+    .rv-dlg::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(4px)}
+    .rv-dlg h3{margin:0 0 6px;font-size:24px}.rv-sub{margin:0 0 18px;color:#a9a69e}
+    .rv-stars{display:flex;gap:6px;margin-bottom:18px}
+    .rv-stars button{background:none;border:0;font-size:30px;color:#444;cursor:pointer;padding:0;line-height:1}
+    .rv-stars button.on{color:#e8a93a}
+    .rv-dlg label{display:block;font-size:13px;color:#a9a69e;margin-bottom:14px}
+    .rv-dlg input,.rv-dlg textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;font:inherit;font-size:15px;color:#f2f0ea;background:#111;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:10px 12px;resize:vertical}
+    .rv-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .rv-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:6px}
+    .rv-actions button{font:inherit;font-weight:600;padding:10px 20px;border-radius:999px;cursor:pointer;border:1px solid rgba(255,255,255,.18)}
+    .rv-cancel{background:transparent;color:#f2f0ea}.rv-submit{background:#e8a93a;color:#111;border-color:#e8a93a}
+    .rv-live{max-width:1100px;margin:56px auto 0;padding:0 24px;position:relative;z-index:2}.rv-live-h{text-align:center;color:#a9a69e;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 20px}.rv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}.rv-card{background:#1c1c1c;border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:22px;color:#e9e6df}.rv-card .s{color:#e8a93a;letter-spacing:2px}.rv-card .s i{color:#444;font-style:normal}.rv-card p{margin:12px 0 16px;line-height:1.55;font-size:15px}.rv-card .w{font-weight:600}.rv-card .r{color:#8d8a83;font-size:13px}
+
+    #testimonials .deck.rv-flow{height:auto;display:block;overflow:hidden;margin-left:0;margin-right:0;padding:30px 0 40px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+    #testimonials .rv-flow .rv-track{display:flex;gap:24px;width:max-content;animation:rvFlow linear infinite;padding-right:24px}
+    #testimonials .rv-flow:hover .rv-track{animation-play-state:paused}
+    #testimonials .rv-flow .tcard{position:relative;left:auto;top:auto;flex:0 0 auto;width:340px;height:270px;box-sizing:border-box;display:flex;flex-direction:column;transform:none;opacity:1;filter:none}
+    #testimonials .rv-flow .tcard .top{min-height:18px;margin-bottom:16px}
+    #testimonials .rv-flow .tcard p{margin:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;min-height:4.8em}
+    #testimonials .rv-flow .tcard .by{margin-top:auto}
+    #testimonials .tcard .rv-more{align-self:flex-start;margin-top:6px;background:none;border:0;padding:0;font:inherit;font-size:13px;font-weight:700;color:var(--yellow,#e8a93a);cursor:pointer;visibility:hidden}
+    #testimonials .rv-flow .tcard .rv-more.show{visibility:visible}
+    #testimonials .deck:not(.rv-flow) .rv-more{display:none}
+    .rv-full .tcard{position:static;width:auto;transform:none;border:0;background:none;padding:0;opacity:1;filter:none}
+    .rv-full .tcard p{opacity:.85;font-size:16px}
+    .rv-full .rv-more{display:none}
+    .rv-thanks{text-align:center}.rv-thanks h3{margin:0 0 20px;font-size:24px;animation:rvPop .4s ease}
+    .rv-prev{display:flex;justify-content:center}
+    .rv-prev .tcard,.rv-fly{position:relative;left:auto;top:auto;width:340px;max-width:100%;box-sizing:border-box;transform:none;opacity:1;filter:none;text-align:left;margin:0;animation:rvPop .45s cubic-bezier(.2,.8,.2,1)}
+    .rv-fly{position:fixed!important;z-index:2147483600;pointer-events:none;transform-origin:0 0;box-shadow:0 30px 70px rgba(0,0,0,.6)}
+    .rv-prev .av,.rv-fly .av{background-color:var(--yellow)!important;background-image:none!important;color:var(--on-primary)!important}
+    #testimonials .tcard.rv-landing{visibility:hidden}
+    #testimonials .tcard.rv-landed{animation:rvGlow 1.2s ease}
+    @keyframes rvPop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+    @keyframes rvGlow{0%{box-shadow:0 0 0 2px var(--yellow,#e8a93a),0 0 30px rgba(232,169,58,.5)}100%{box-shadow:0 0 0 0 transparent}}
+    .rv-full .av{background-color:var(--yellow)!important;background-image:none!important;color:var(--on-primary)!important}
+    #testimonials .rv-flow .tcard .by > span:last-child{min-height:38px;display:flex;flex-direction:column;justify-content:center}
+    #testimonials .rv-flow .tcard .by br{display:none}
+    #testimonials .rv-flow:hover .tcard{opacity:1;filter:none}
+    #testimonials .rv-flow .tcard:hover{transform:translateY(-10px);z-index:2}
+    @keyframes rvFlow{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+    @media (prefers-reduced-motion:reduce){#testimonials .rv-flow .rv-track{animation:none}#testimonials .deck.rv-flow{overflow-x:auto}}
+    .rv-note{margin:12px 0 0;font-size:12px;color:#77746d;text-align:right}
+  </style>
+  <script>
+  // Paste your Google Apps Script web app URL (ends in /exec) here:
+  window.REVIEWS_API = '';
+  (function(){
+    document.body.appendChild(document.getElementById('rvDlg'));document.body.appendChild(document.getElementById('rvFull'));
+    var d=document.getElementById('rvDlg'),f=document.getElementById('rvForm'),r=5,st=d.querySelectorAll('.rv-stars button');
+    function paint(){st.forEach(function(b){b.classList.toggle('on',+b.dataset.v<=r);b.setAttribute('aria-checked',+b.dataset.v===r)})}
+    st.forEach(function(b){b.setAttribute('role','radio');b.onclick=function(){r=+b.dataset.v;paint()}});paint();
+    document.getElementById('rvOpen').onclick=function(){d.showModal()};
+    document.getElementById('rvCancel').onclick=function(){d.close()};
+    d.addEventListener('click',function(e){if(e.target===d)d.close()});
+    var API=window.REVIEWS_API||'',note=document.getElementById('rvNote'),sub=f.querySelector('.rv-submit');
+    var deck=document.querySelector('#testimonials .deck');
+    function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
+    function card(x){var n=Math.max(1,Math.min(5,+x.rating||5)),c=el('article','tcard rv-user');
+      var top=el('div','top');top.append(el('span','stars','★'.repeat(n)+'☆'.repeat(5-n)));if(x.company)top.append(el('span','co',x.company));
+      var by=el('div','by'),ini=String(x.name||'?').trim().split(/\s+/).map(function(w){return w[0]}).join('').slice(0,2).toUpperCase(),who=el('span');
+      who.append(el('span','who',x.name));if(x.role){who.append(document.createElement('br'));who.append(el('span','role',x.role))}
+      by.append(el('span','av',ini),who);c.append(top,el('p',null,x.review),by);return c}
+    function layout(){
+      var cs=[].slice.call(deck.querySelectorAll('.tcard:not(.rv-clone)')),n=cs.length;if(!n)return;
+      var old=deck.querySelector('.rv-track');
+      if(n>3){
+        var tr=document.createElement('div');tr.className='rv-track';
+        cs.forEach(function(c){c.style.zIndex='';tr.appendChild(c)});
+        cs.forEach(function(c){var k=c.cloneNode(true);k.classList.add('rv-clone');k.setAttribute('aria-hidden','true');tr.appendChild(k)});
+        if(old)old.remove();deck.appendChild(tr);deck.classList.add('rv-flow');
+        tr.style.animationDuration=(n*7)+'s';
+        tr.querySelectorAll('.tcard').forEach(function(c){var b=c.querySelector('.rv-more');if(!b){b=el('button','rv-more','See more');b.type='button';c.querySelector('p').after(b)}});
+        requestAnimationFrame(function(){tr.querySelectorAll('.tcard').forEach(function(c){var p=c.querySelector('p');c.querySelector('.rv-more').classList.toggle('show',p.scrollHeight>p.clientHeight+2)})});
+        return}
+      if(old){cs.forEach(function(c){deck.appendChild(c)});old.remove()}
+      deck.classList.remove('rv-flow');
+      var cw=cs[0].offsetWidth||340,dw=deck.offsetWidth||1000,step=n>1?Math.min(380,(dw-cw)/(n-1)):0,mid=(n-1)/2,rot=n>1?Math.min(6,14/mid):0;
+      cs.forEach(function(c,i){var o=i-mid,x=Math.round(o*step);c.style.setProperty('--x',x+'px');c.style.setProperty('--hx',x+'px');c.style.setProperty('--y',Math.round(14+Math.abs(o)*Math.abs(o)*4)+'px');c.style.setProperty('--r',(o*rot).toFixed(1)+'deg');c.style.zIndex=10+i})}
+    function addCards(list,fresh){list.forEach(function(x){if(x&&x.name&&x.review)deck.appendChild(card(x))});layout()}
+    window.rvAddCards=addCards;
+    var full=document.getElementById('rvFull'),fb=document.getElementById('rvFullBody');
+    deck.addEventListener('click',function(e){var b=e.target.closest('.rv-more');if(!b)return;var c=b.closest('.tcard').cloneNode(true);c.classList.remove('rv-clone');c.removeAttribute('aria-hidden');fb.textContent='';fb.appendChild(c);full.showModal()});
+    document.getElementById('rvFullClose').onclick=function(){full.close()};
+    full.addEventListener('click',function(e){if(e.target===full)full.close()});
+    addEventListener('resize',layout);
+    function load(){if(!API)return;fetch(API).then(function(r){return r.json()}).then(function(j){deck.querySelectorAll('.rv-user,.rv-clone').forEach(function(c){c.remove()});addCards((j.reviews||[]).slice().reverse())}).catch(function(){})}
+    load();
+    var thanks=document.getElementById('rvThanks'),prev=document.getElementById('rvPrev');
+    function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+    function flyIn(data){
+      // 1. form becomes a thank-you card
+      f.hidden=true;prev.textContent='';var pc=card(data);prev.appendChild(pc);thanks.hidden=false;
+      return wait(1300).then(function(){
+        var from=pc.getBoundingClientRect(),fly=pc.cloneNode(true);fly.classList.add('rv-fly');
+        fly.style.left=from.left+'px';fly.style.top=from.top+'px';fly.style.width=from.width+'px';fly.style.height=from.height+'px';
+        document.body.appendChild(fly);d.close();
+        // 2. add the real card to the deck, hidden, and park it where it can be seen
+        var dr=deck.getBoundingClientRect();if(dr.top<0||dr.bottom>innerHeight)deck.scrollIntoView({block:'center',behavior:'instant'});
+        addCards([data]);var tgt=[].slice.call(deck.querySelectorAll('.rv-user:not(.rv-clone)')).pop(),tr=deck.querySelector('.rv-track'),twin=null;
+        if(tr){
+          var kids=[].slice.call(tr.children),n=kids.length/2,i=kids.indexOf(tgt);twin=kids[i+n];
+                    var W=tr.scrollWidth,dur=parseFloat(tr.style.animationDuration)||n*7,want=deck.clientWidth/2-tgt.offsetWidth/2-tgt.offsetLeft;
+          if(want>0){want-=W/2;tgt=twin;twin=kids[i]}
+          var p=Math.min(1,Math.max(0,1+want/(W/2)));tr.style.animationDelay=(-p*dur)+'s';tr.style.animationPlayState='paused';
+        }
+        tgt.classList.add('rv-landing');if(twin)twin.classList.add('rv-landing');
+        return wait(60).then(function(){
+          var to=tgt.getBoundingClientRect(),sx=to.width/from.width,sy=to.height/from.height;
+          var an=fly.animate([
+            {transform:'translate(0,0) scale(1)',opacity:1},
+            {transform:'translate('+(to.left-from.left)*.55+'px,'+((to.top-from.top)*.55-40)+'px) scale('+(1+(sx-1)*.6)+','+(1+(sy-1)*.6)+') rotate(-4deg)',opacity:1,offset:.55},
+            {transform:'translate('+(to.left-from.left)+'px,'+(to.top-from.top)+'px) scale('+sx+','+sy+')',opacity:1}
+          ],{duration:900,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'});
+          return an.finished;
+        }).then(function(){
+          fly.remove();[tgt,twin].forEach(function(c){if(c){c.classList.remove('rv-landing');c.classList.add('rv-landed')}});
+          if(tr)tr.style.animationPlayState='';
+          f.hidden=false;thanks.hidden=true;prev.textContent='';
+        });
+      });
+    }
+    window.rvFlyIn=flyIn;
+    f.addEventListener('submit',function(e){
+      e.preventDefault();var v=new FormData(f);
+      var data={name:v.get('name'),role:v.get('role'),company:v.get('company'),review:v.get('review'),rating:r,website:v.get('website')};
+      function done(){f.reset();r=5;paint();note.textContent='';return flyIn(data)}
+      if(!API){var who=data.name+(data.role?', '+data.role:'')+(data.company?' @ '+data.company:'');
+        done().then(function(){location.href='mailto:nagasaisudeep@gmail.com?subject='+encodeURIComponent('Portfolio review from '+data.name)+'&body='+encodeURIComponent('Rating: '+data.rating+'/5\nFrom: '+who+'\n\n'+data.review)});return}
+      sub.disabled=true;sub.textContent='Sending…';
+      fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})
+        .then(function(res){return res.json()}).then(function(j){if(!j.ok)throw 0;return done()})
+        .catch(function(){note.textContent='Could not send. Please try again.'})
+        .finally(function(){sub.disabled=false;sub.textContent='Send review'});
+    });
+  })();
+  </script>
 </section>
 
 <!-- SCENE 4 : FAQ -->
