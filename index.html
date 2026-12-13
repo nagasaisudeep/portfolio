@@ -2534,7 +2534,7 @@ body.nav-open .nav-burger span:nth-child(3){transform:translateY(-5.5px) rotate(
     #testimonials .deck.rv-flow{height:auto;display:block;overflow:hidden;margin-left:0;margin-right:0;padding:30px 0 40px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
     #testimonials .rv-flow .rv-track{display:flex;gap:24px;width:max-content;animation:rvFlow linear infinite;padding-right:24px}
     #testimonials .rv-flow:hover .rv-track{animation-play-state:paused}
-    #testimonials .rv-flow .tcard{position:relative;left:auto;top:auto;flex:0 0 auto;width:340px;height:270px;box-sizing:border-box;display:flex;flex-direction:column;transform:none;opacity:1;filter:none}
+    #testimonials .rv-flow .tcard{position:relative;left:auto;top:auto;flex:0 0 auto;width:min(340px,78vw);height:270px;box-sizing:border-box;display:flex;flex-direction:column;transform:none;opacity:1;filter:none}
     #testimonials .rv-flow .tcard .top{min-height:18px;margin-bottom:16px}
     #testimonials .rv-flow .tcard p{margin:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;min-height:4.8em}
     #testimonials .rv-flow .tcard .by{margin-top:auto}
@@ -2645,8 +2645,7 @@ body.nav-open .nav-burger span:nth-child(3){transform:translateY(-5.5px) rotate(
       e.preventDefault();var v=new FormData(f);
       var data={name:v.get('name'),role:v.get('role'),company:v.get('company'),review:v.get('review'),rating:r,website:v.get('website')};
       function done(){f.reset();r=5;paint();note.textContent='';return flyIn(data)}
-      if(!API){var who=data.name+(data.role?', '+data.role:'')+(data.company?' @ '+data.company:'');
-        done().then(function(){location.href='mailto:nagasaisudeep@gmail.com?subject='+encodeURIComponent('Portfolio review from '+data.name)+'&body='+encodeURIComponent('Rating: '+data.rating+'/5\nFrom: '+who+'\n\n'+data.review)});return}
+      if(!API){note.textContent='Reviews are unavailable right now. Please try again later.';return}
       sub.disabled=true;sub.textContent='Sending…';
       fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})
         .then(function(res){return res.json()}).then(function(j){if(!j.ok)throw 0;return done()})
