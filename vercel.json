@@ -9,9 +9,23 @@
       "source": "/davidhenick",
       "destination": "/davidhenick/",
       "permanent": true
+    },
+    {
+      "source": "/remote-legal/v16",
+      "destination": "/remote-legal/v16/",
+      "permanent": false
+    },
+    {
+      "source": "/remote-legal/v17",
+      "destination": "/remote-legal/v17/",
+      "permanent": false
     }
   ],
   "rewrites": [
+    {
+      "source": "/remote-legal/:path*",
+      "destination": "https://staffinglydemo.vercel.app/remote-legal/:path*"
+    },
     {
       "source": "/motiongraphics/",
       "destination": "https://motiongraphics-cyan.vercel.app/"
