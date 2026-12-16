@@ -23,6 +23,10 @@
   ],
   "rewrites": [
     {
+      "source": "/remote-legal/:path*/",
+      "destination": "https://staffinglydemo.vercel.app/remote-legal/:path*/index.html"
+    },
+    {
       "source": "/remote-legal/:path*",
       "destination": "https://staffinglydemo.vercel.app/remote-legal/:path*"
     },
