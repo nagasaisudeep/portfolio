@@ -21,29 +21,34 @@
       "permanent": false
     },
     {
+      "source": "/staffinglydemo/alvarado",
+      "destination": "/staffinglydemo/alvarado/",
+      "permanent": true
+    },
+    {
+      "source": "/staffinglydemo/aurelle",
+      "destination": "/staffinglydemo/aurelle/",
+      "permanent": true
+    },
+    {
+      "source": "/staffinglydemo/copperleaf",
+      "destination": "/staffinglydemo/copperleaf/",
+      "permanent": true
+    },
+    {
+      "source": "/staffinglydemo/halcyon",
+      "destination": "/staffinglydemo/halcyon/",
+      "permanent": true
+    },
+    {
+      "source": "/staffinglydemo/elysora/:path*",
+      "destination": "/staffinglydemo/alvarado/",
+      "permanent": false
+    },
+    {
       "source": "/staffinglydemo/elysora",
-      "destination": "/staffinglydemo/elysora/",
-      "permanent": true
-    },
-    {
-      "source": "/staffinglydemo/okafor",
-      "destination": "/staffinglydemo/okafor/",
-      "permanent": true
-    },
-    {
-      "source": "/staffinglydemo/whitfield",
-      "destination": "/staffinglydemo/whitfield/",
-      "permanent": true
-    },
-    {
-      "source": "/staffinglydemo/marcushale",
-      "destination": "/staffinglydemo/marcushale/",
-      "permanent": true
-    },
-    {
-      "source": "/staffinglydemo/elenamarsh",
-      "destination": "/staffinglydemo/elenamarsh/",
-      "permanent": true
+      "destination": "/staffinglydemo/alvarado/",
+      "permanent": false
     }
   ],
   "rewrites": [
