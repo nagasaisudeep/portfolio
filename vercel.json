@@ -19,6 +19,31 @@
       "source": "/remote-legal/v17",
       "destination": "/remote-legal/v17/",
       "permanent": false
+    },
+    {
+      "source": "/staffinglydemo/elysora",
+      "destination": "/staffinglydemo/elysora/",
+      "permanent": true
+    },
+    {
+      "source": "/staffinglydemo/okafor",
+      "destination": "/staffinglydemo/okafor/",
+      "permanent": true
+    },
+    {
+      "source": "/staffinglydemo/whitfield",
+      "destination": "/staffinglydemo/whitfield/",
+      "permanent": true
+    },
+    {
+      "source": "/staffinglydemo/marcushale",
+      "destination": "/staffinglydemo/marcushale/",
+      "permanent": true
+    },
+    {
+      "source": "/staffinglydemo/elenamarsh",
+      "destination": "/staffinglydemo/elenamarsh/",
+      "permanent": true
     }
   ],
   "rewrites": [

@@ -1,0 +1,86 @@
+/* ===== section-entry motion (shared) ===== */
+.sx .tag {
+  opacity: 0;
+  transform: translateX(-24px);
+  transition:
+    opacity 0.7s,
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sx.sx-in .tag {
+  opacity: 1;
+  transform: none;
+}
+.w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.w > span {
+  display: inline-block;
+  transform: translateY(105%);
+  transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sx-in .w > span,
+.hero .w > span.go {
+  transform: none;
+}
+.sx .art,
+.sx .mimg {
+  clip-path: inset(0 0 100% 0 round 22px);
+  transition: clip-path 1.2s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.sx.sx-in .art,
+.sx.sx-in .mimg {
+  clip-path: inset(0 0 0 0 round 22px);
+}
+.sx .art img,
+.sx .mimg img {
+  transform: scale(1.18);
+  transition: transform 1.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sx.sx-in .art img,
+.sx.sx-in .mimg img {
+  transform: scale(1);
+}
+.sx .st {
+  opacity: 0;
+  transform: translateY(34px) scale(0.98);
+  transition:
+    opacity 0.8s,
+    transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sx.sx-in .st {
+  opacity: 1;
+  transform: none;
+}
+.sx .ln {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.2s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.sx.sx-in .ln {
+  transform: scaleX(1);
+}
+.scrollbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  transform-origin: left;
+  transform: scaleX(0);
+  background: var(--brand);
+  z-index: 70;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sx *,
+  .w > span {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    clip-path: none !important;
+  }
+}
