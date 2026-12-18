@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/staffinglydemo/elysora/",
+      "destination": "/staffinglydemo/alvarado/",
+      "permanent": false
+    },
+    {
       "source": "/motiongraphics",
       "destination": "/motiongraphics/",
       "permanent": true
