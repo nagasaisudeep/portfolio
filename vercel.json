@@ -46,6 +46,21 @@
       "permanent": true
     },
     {
+      "source": "/staffinglydemo/corvana",
+      "destination": "/staffinglydemo/corvana/",
+      "permanent": true
+    },
+    {
+      "source": "/staffinglydemo/northcrest",
+      "destination": "/staffinglydemo/northcrest/",
+      "permanent": true
+    },
+    {
+      "source": "/staffinglydemo/ridgeline",
+      "destination": "/staffinglydemo/ridgeline/",
+      "permanent": true
+    },
+    {
       "source": "/staffinglydemo/elysora/:path*",
       "destination": "/staffinglydemo/alvarado/",
       "permanent": false
