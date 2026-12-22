@@ -61,6 +61,61 @@
       "permanent": true
     },
     {
+      "source": "/staffinglydemo/elenamarsh",
+      "destination": "/staffinglydemo/elenamarsh/",
+      "permanent": true
+    },
+    {
+      "source": "/staffinglydemo/kineta",
+      "destination": "/staffinglydemo/kineta/",
+      "permanent": true
+    },
+    {
+      "source": "/staffinglydemo/lumio",
+      "destination": "/staffinglydemo/lumio/",
+      "permanent": true
+    },
+    {
+      "source": "/staffinglydemo/marcushale",
+      "destination": "/staffinglydemo/marcushale/",
+      "permanent": true
+    },
+    {
+      "source": "/staffinglydemo/okafor",
+      "destination": "/staffinglydemo/okafor/",
+      "permanent": true
+    },
+    {
+      "source": "/staffinglydemo/pearla",
+      "destination": "/staffinglydemo/pearla/",
+      "permanent": true
+    },
+    {
+      "source": "/staffinglydemo/prisma",
+      "destination": "/staffinglydemo/prisma/",
+      "permanent": true
+    },
+    {
+      "source": "/staffinglydemo/swiftline",
+      "destination": "/staffinglydemo/swiftline/",
+      "permanent": true
+    },
+    {
+      "source": "/staffinglydemo/tandem",
+      "destination": "/staffinglydemo/tandem/",
+      "permanent": true
+    },
+    {
+      "source": "/staffinglydemo/veridian",
+      "destination": "/staffinglydemo/veridian/",
+      "permanent": true
+    },
+    {
+      "source": "/staffinglydemo/whitfield",
+      "destination": "/staffinglydemo/whitfield/",
+      "permanent": true
+    },
+    {
       "source": "/staffinglydemo/elysora/:path*",
       "destination": "/staffinglydemo/alvarado/",
       "permanent": false
