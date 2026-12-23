@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="1100" viewBox="0 0 600 1100" preserveAspectRatio="none">
+  <!-- Tablet and phone version of the purple wave, drawn tall so the curves are not squeezed. -->
+  <defs>
+    <filter id="b1" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="60" /></filter>
+    <filter id="b2" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="22" /></filter>
+    <filter id="b3" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="34" /></filter>
+    <linearGradient id="deep" gradientUnits="userSpaceOnUse" x1="230" y1="810" x2="120" y2="1040">
+      <stop offset="0" stop-color="#8d3fc6" stop-opacity=".85" />
+      <stop offset=".4" stop-color="#a566d8" stop-opacity=".6" />
+      <stop offset="1" stop-color="#c9a4ee" stop-opacity=".1" />
+    </linearGradient>
+    <linearGradient id="pale" gradientUnits="userSpaceOnUse" x1="600" y1="250" x2="230" y2="20">
+      <stop offset="0" stop-color="#d8a9f4" stop-opacity=".8" />
+      <stop offset=".5" stop-color="#e4c6f9" stop-opacity=".6" />
+      <stop offset="1" stop-color="#f3e6fd" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset=".78" stop-color="#fff" />
+      <stop offset="1" stop-color="#000" />
+    </linearGradient>
+    <mask id="m"><rect width="600" height="1100" fill="url(#fade)" /></mask>
+  </defs>
+  <rect width="600" height="1100" fill="#fff" />
+  <g mask="url(#m)" opacity=".75">
+    <g filter="url(#b1)">
+      <path d="M120 760C240 560 430 500 640 560L640 860C480 900 260 920 120 760Z" fill="#c3a0f1" opacity=".5" />
+      <ellipse cx="560" cy="20" rx="150" ry="60" fill="#ffd08a" opacity=".5" />
+    </g>
+    <path d="M150 90C300 20 470 30 640 80L640 300C520 320 430 230 340 180C280 145 210 130 150 90Z" fill="url(#pale)" filter="url(#b3)" />
+    <path d="M-60 850C30 760 130 750 230 810C330 870 430 960 640 990L640 1100L-60 1100Z" fill="url(#deep)" filter="url(#b2)" />
+  </g>
+</svg>

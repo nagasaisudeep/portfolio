@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="840" viewBox="0 0 1440 840" preserveAspectRatio="none">
+  <!-- Staffingly purple, lavender, orchid and gold: a deep wave low on the left, a pale one high on the right. -->
+  <defs>
+    <filter id="b1" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="80" /></filter>
+    <filter id="b2" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="20" /></filter>
+    <filter id="b3" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="26" /></filter>
+    <linearGradient id="deep" gradientUnits="userSpaceOnUse" x1="430" y1="590" x2="190" y2="860">
+      <stop offset="0" stop-color="#7b1fa2" />
+      <stop offset=".35" stop-color="#8d3fc6" stop-opacity=".9" />
+      <stop offset="1" stop-color="#b98be6" stop-opacity=".25" />
+    </linearGradient>
+    <linearGradient id="pale" gradientUnits="userSpaceOnUse" x1="1330" y1="430" x2="880" y2="20">
+      <stop offset="0" stop-color="#d8a9f4" />
+      <stop offset=".45" stop-color="#e4c6f9" stop-opacity=".85" />
+      <stop offset="1" stop-color="#f3e6fd" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset=".7" stop-color="#fff" />
+      <stop offset="1" stop-color="#000" />
+    </linearGradient>
+    <mask id="m"><rect width="1440" height="840" fill="url(#fade)" /></mask>
+  </defs>
+  <rect width="1440" height="840" fill="#fff" />
+  <g mask="url(#m)" opacity=".75">
+    <g filter="url(#b1)">
+      <path d="M380 620C560 430 760 330 1010 400C1180 450 1120 640 900 720C700 790 460 780 380 620Z" fill="#c3a0f1" opacity=".62" />
+      <ellipse cx="1330" cy="70" rx="210" ry="90" fill="#ffd08a" opacity=".42" />
+      <ellipse cx="120" cy="720" rx="260" ry="110" fill="#b487ea" opacity=".5" />
+    </g>
+    <path d="M560 210C700 90 960 40 1200 70C1390 95 1470 200 1420 330C1340 440 1150 430 1010 340C880 260 740 240 560 210Z" fill="url(#pale)" filter="url(#b3)" />
+    <path d="M-60 720C40 590 190 545 320 600C450 655 520 770 700 850L-60 900Z" fill="url(#deep)" filter="url(#b2)" />
+  </g>
+</svg>
