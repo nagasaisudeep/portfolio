@@ -851,7 +851,20 @@ html body #stf-hero#stf-hero#stf-hero .lab.on rect{fill:#fff;stroke:#7b1fa2;stro
 html body #stf-hero#stf-hero#stf-hero .stfh-trust>div{background:rgba(255,255,255,.72)!important;border:1px solid #dccbed!important;box-shadow:0 12px 30px -18px rgba(68,33,106,.35)}
 }
 @media(max-width:1100px){html body #stf-hero#stf-hero#stf-hero{background:linear-gradient(180deg,#fff 0,#fbf8ff 30%,#eadffd 72%,#fff 100%)}html body #stf-hero#stf-hero#stf-hero::after{content:none}}
-</style><section id="stf-hero" aria-labelledby="stfb-h1"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol
+</style><style id="stfpg-reveal">
+@keyframes stfr-rise{from{opacity:0;translate:0 16px}}
+@keyframes stfr-fade{from{opacity:0}}
+@media(prefers-reduced-motion:no-preference){
+#stf-hero .copy>*{animation:stfr-rise .6s cubic-bezier(.2,.7,.2,1) backwards}
+#stf-hero .copy>:nth-child(2){animation-delay:.06s}
+#stf-hero .copy>:nth-child(3){animation-delay:.14s}
+#stf-hero .copy>:nth-child(4){animation-delay:.22s}
+#stf-hero .copy>:nth-child(5){animation-delay:.3s}
+#stf-hero .stage{animation:stfr-fade .9s ease-out .15s backwards}
+#stf-hero~.stfh-trust,#stf-hero .stfh-trust{animation:stfr-fade .7s ease-out .4s backwards}
+}
+</style>
+<section id="stf-hero" aria-labelledby="stfb-h1"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol
         id="i-doc"
         viewBox="0 0 24 24"
         fill="none"
@@ -2640,4 +2653,5 @@ html body .stf-blog :is(#_#_#_#_,#where-can-i-see-the-website) .stfd-gallery .st
 :is(#_#_#_#_#_#_,html) body #stf-hero .ctl{position:relative!important;right:auto!important;top:auto!important;bottom:auto!important;width:max-content!important;margin:26px auto 0!important;transform:none!important;z-index:2!important}
 }
 </style>
+<script src="reveal.js?v=2"></script>
 </body></html>
