@@ -126,9 +126,19 @@
       "permanent": true
     },
     {
-      "source": "/staffinglydemo/practice-growth-option8",
-      "destination": "/staffinglydemo/practice-growth-option8/",
+      "source": "/staffinglydemo/practice-growth-option2",
+      "destination": "/staffinglydemo/practice-growth-option2/",
       "permanent": true
+    },
+    {
+      "source": "/staffinglydemo/practice-growth-option8",
+      "destination": "/staffinglydemo/practice-growth-option2/",
+      "permanent": false
+    },
+    {
+      "source": "/staffinglydemo/practice-growth-option8/",
+      "destination": "/staffinglydemo/practice-growth-option2/",
+      "permanent": false
     },
     {
       "source": "/staffinglydemo/elysora/:path*",
