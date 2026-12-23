@@ -116,6 +116,21 @@
       "permanent": true
     },
     {
+      "source": "/staffinglydemo/practice-growth-light",
+      "destination": "/staffinglydemo/practice-growth-light/",
+      "permanent": true
+    },
+    {
+      "source": "/staffinglydemo/practice-growth-dark",
+      "destination": "/staffinglydemo/practice-growth-dark/",
+      "permanent": true
+    },
+    {
+      "source": "/staffinglydemo/practice-growth-option8",
+      "destination": "/staffinglydemo/practice-growth-option8/",
+      "permanent": true
+    },
+    {
       "source": "/staffinglydemo/elysora/:path*",
       "destination": "/staffinglydemo/alvarado/",
       "permanent": false
