@@ -146,6 +146,21 @@
       "permanent": true
     },
     {
+      "source": "/staffinglydemo/carter-psychology",
+      "destination": "/staffinglydemo/carter-psychology/",
+      "permanent": true
+    },
+    {
+      "source": "/staffinglydemo/thornmere",
+      "destination": "/staffinglydemo/thornmere/",
+      "permanent": true
+    },
+    {
+      "source": "/staffinglydemo/fennbrook",
+      "destination": "/staffinglydemo/fennbrook/",
+      "permanent": true
+    },
+    {
       "source": "/staffinglydemo/elysora/:path*",
       "destination": "/staffinglydemo/alvarado/",
       "permanent": false
