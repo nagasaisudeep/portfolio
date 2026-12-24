@@ -141,6 +141,11 @@
       "permanent": false
     },
     {
+      "source": "/staffinglydemo/practice-growth-dark-v2",
+      "destination": "/staffinglydemo/practice-growth-dark-v2/",
+      "permanent": true
+    },
+    {
       "source": "/staffinglydemo/elysora/:path*",
       "destination": "/staffinglydemo/alvarado/",
       "permanent": false
